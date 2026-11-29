@@ -27,6 +27,7 @@ TutorLink uses Laravel for its API and business logic, Next.js for its web appli
 1. [Project Overview](#1-project-overview)
 2. [Core Features](#2-core-features)
    - [Demo Screenshots](#demo-screenshots)
+   - [Database Diagram](#database-diagram)
 3. [Technology Stack and Architecture](#3-technology-stack-and-architecture)
 4. [Local Setup](#4-local-setup)
 5. [Testing and API Documentation](#5-testing-and-api-documentation)
@@ -71,70 +72,98 @@ See the [frontend README](frontend/README.md) for API integration, static conten
 
 Các ảnh được chụp từ ứng dụng TutorLink chạy local ngày 29/11/2026. Để phân biệt rõ vai trò, ảnh được chia theo **Dùng chung/Công khai**, **Học viên**, **Tutor** và **Admin**. Ảnh trạng thái trống được ghi rõ; ảnh giao diện không tự chứng minh rằng mọi luồng tích hợp đã hoạt động.
 
+#### Ảnh demo nổi bật
+
+<table>
+  <tr>
+    <td width="50%"><strong>Công khai — Khám phá dịch vụ</strong><br/><img src="docs/demo/screenshots/shared/03-marketplace-results.png" alt="Khám phá dịch vụ TutorLink" width="640" /></td>
+    <td width="50%"><strong>Học viên — Lời mời Program</strong><br/><img src="docs/demo/screenshots/learner/11-invitation-detail.png" alt="Học viên xem chi tiết lời mời Program" width="640" /></td>
+  </tr>
+  <tr>
+    <td width="50%"><strong>Tutor — Tổng quan Program</strong><br/><img src="docs/demo/screenshots/tutor/07-program-overview.png" alt="Tutor quản lý Program" width="640" /></td>
+    <td width="50%"><strong>Admin — Dashboard quản trị</strong><br/><img src="docs/demo/screenshots/admin/01-dashboard.png" alt="Dashboard quản trị TutorLink" width="640" /></td>
+  </tr>
+</table>
+
+Các ảnh chức năng còn lại được mở theo từng vai trò bên dưới.
+
 <details>
 <summary>Dùng chung và trang công khai</summary>
 
-<p><strong>Đăng nhập</strong><br/><img src="docs/demo/screenshots/shared/01-login.png" alt="Dùng chung — trang đăng nhập" width="100%" /></p>
-<p><strong>Đăng ký</strong><br/><img src="docs/demo/screenshots/shared/05-registration.png" alt="Dùng chung — trang đăng ký" width="100%" /></p>
-<p><strong>Quên mật khẩu</strong><br/><img src="docs/demo/screenshots/shared/10-password-reset.png" alt="Dùng chung — trang yêu cầu đặt lại mật khẩu" width="100%" /></p>
-<p><strong>Trang chủ</strong><br/><img src="docs/demo/screenshots/shared/11-homepage.png" alt="Công khai — trang chủ TutorLink" width="100%" /></p>
-<p><strong>Trở thành Tutor</strong><br/><img src="docs/demo/screenshots/shared/12-become-a-tutor.png" alt="Công khai — giới thiệu hành trình trở thành Tutor" width="100%" /></p>
-<p><strong>Trung tâm hỗ trợ</strong><br/><img src="docs/demo/screenshots/shared/02-support-center.png" alt="Dùng chung — trung tâm hỗ trợ" width="100%" /></p>
-<p><strong>Khám phá dịch vụ</strong><br/><img src="docs/demo/screenshots/shared/03-marketplace-results.png" alt="Công khai — danh sách dịch vụ và bộ lọc" width="100%" /></p>
-<p><strong>Chi tiết dịch vụ</strong><br/><img src="docs/demo/screenshots/shared/06-listing-detail.png" alt="Công khai — chi tiết dịch vụ, Tutor và lịch tham khảo" width="100%" /></p>
-<p><strong>Hồ sơ Tutor — tab dịch vụ</strong><br/><img src="docs/demo/screenshots/shared/07-public-tutor-services.png" alt="Công khai, dành cho học viên — dịch vụ của Tutor" width="100%" /></p>
-<p><strong>Hồ sơ Tutor — tab đánh giá</strong><br/><img src="docs/demo/screenshots/shared/08-public-tutor-reviews.png" alt="Công khai, dành cho học viên — đánh giá Tutor" width="100%" /></p>
-<p><strong>Hồ sơ Tutor — tab lịch học</strong><br/><img src="docs/demo/screenshots/shared/09-public-tutor-schedule.png" alt="Công khai, dành cho học viên — lịch khả dụng tham khảo của Tutor" width="100%" /></p>
-<p><strong>Thông báo tài khoản</strong><br/><img src="docs/demo/screenshots/shared/04-notifications.png" alt="Dùng chung — danh sách thông báo tài khoản" width="100%" /></p>
+<p><strong>Đăng nhập</strong><br/><img src="docs/demo/screenshots/shared/01-login.png" alt="Dùng chung — trang đăng nhập" width="800" /></p>
+<p><strong>Đăng ký</strong><br/><img src="docs/demo/screenshots/shared/05-registration.png" alt="Dùng chung — trang đăng ký" width="800" /></p>
+<p><strong>Email xác minh</strong><br/><img src="docs/demo/screenshots/shared/13-email-verification-redacted.png" alt="Email xác minh TutorLink đã che địa chỉ email và liên kết xác minh" width="800" /></p>
+<p><strong>Quên mật khẩu</strong><br/><img src="docs/demo/screenshots/shared/10-password-reset.png" alt="Dùng chung — trang yêu cầu đặt lại mật khẩu" width="800" /></p>
+<p><strong>Trang chủ</strong><br/><img src="docs/demo/screenshots/shared/11-homepage.png" alt="Công khai — trang chủ TutorLink" width="800" /></p>
+<p><strong>Trở thành Tutor</strong><br/><img src="docs/demo/screenshots/shared/12-become-a-tutor.png" alt="Công khai — giới thiệu hành trình trở thành Tutor" width="800" /></p>
+<p><strong>Trung tâm hỗ trợ</strong><br/><img src="docs/demo/screenshots/shared/02-support-center.png" alt="Dùng chung — trung tâm hỗ trợ" width="800" /></p>
+<p><strong>Khám phá dịch vụ</strong><br/><img src="docs/demo/screenshots/shared/03-marketplace-results.png" alt="Công khai — danh sách dịch vụ và bộ lọc" width="800" /></p>
+<p><strong>Chi tiết dịch vụ</strong><br/><img src="docs/demo/screenshots/shared/06-listing-detail.png" alt="Công khai — chi tiết dịch vụ, Tutor và lịch tham khảo" width="800" /></p>
+<p><strong>Hồ sơ Tutor — tab dịch vụ</strong><br/><img src="docs/demo/screenshots/shared/07-public-tutor-services.png" alt="Công khai, dành cho học viên — dịch vụ của Tutor" width="800" /></p>
+<p><strong>Hồ sơ Tutor — tab đánh giá</strong><br/><img src="docs/demo/screenshots/shared/08-public-tutor-reviews.png" alt="Công khai, dành cho học viên — đánh giá Tutor" width="800" /></p>
+<p><strong>Hồ sơ Tutor — tab lịch học</strong><br/><img src="docs/demo/screenshots/shared/09-public-tutor-schedule.png" alt="Công khai, dành cho học viên — lịch khả dụng tham khảo của Tutor" width="800" /></p>
+<p><strong>Thông báo tài khoản</strong><br/><img src="docs/demo/screenshots/shared/04-notifications.png" alt="Dùng chung — danh sách thông báo tài khoản" width="800" /></p>
 
 </details>
 
 <details>
 <summary>Học viên</summary>
 
-<p><strong>Hồ sơ học tập</strong><br/><img src="docs/demo/screenshots/learner/03-learning-profile.png" alt="Học viên — hồ sơ và nhu cầu học tập" width="100%" /></p>
-<p><strong>Tin nhắn</strong><br/><img src="docs/demo/screenshots/learner/01-messaging.png" alt="Học viên — trao đổi với Tutor" width="100%" /></p>
-<p><strong>Tutor yêu thích</strong><br/><img src="docs/demo/screenshots/learner/02-favorites.png" alt="Học viên — danh sách Tutor yêu thích" width="100%" /></p>
-<p><strong>Lời mời Program</strong><br/><img src="docs/demo/screenshots/learner/04-program-invitations.png" alt="Học viên — danh sách lời mời Program" width="100%" /></p>
-<p><strong>Chi tiết lời mời đã chấp nhận</strong><br/><img src="docs/demo/screenshots/learner/11-invitation-detail.png" alt="Học viên — chi tiết lời mời Program đã chấp nhận" width="100%" /></p>
-<p><strong>Lịch buổi học</strong><br/><img src="docs/demo/screenshots/learner/05-program-sessions.png" alt="Học viên — lịch buổi học, hiện chưa có buổi trong tuần đang xem" width="100%" /></p>
-<p><strong>Bài tập</strong><br/><img src="docs/demo/screenshots/learner/06-program-assignments-empty.png" alt="Học viên — trang bài tập ở trạng thái chưa có dữ liệu" width="100%" /></p>
-<p><strong>Bài kiểm tra</strong><br/><img src="docs/demo/screenshots/learner/07-program-quizzes-empty.png" alt="Học viên — trang bài kiểm tra ở trạng thái chưa có dữ liệu" width="100%" /></p>
-<p><strong>Tiến độ</strong><br/><img src="docs/demo/screenshots/learner/08-program-progress.png" alt="Học viên — tiến độ Program hiện tại" width="100%" /></p>
-<p><strong>Học phí</strong><br/><img src="docs/demo/screenshots/learner/09-program-fees.png" alt="Học viên — học phí thỏa thuận và tổng dự kiến" width="100%" /></p>
-<p><strong>Thông báo Program</strong><br/><img src="docs/demo/screenshots/learner/10-program-announcements-empty.png" alt="Học viên — thông báo Program ở trạng thái chưa có dữ liệu" width="100%" /></p>
+<p><strong>Hồ sơ học tập</strong><br/><img src="docs/demo/screenshots/learner/03-learning-profile.png" alt="Học viên — hồ sơ và nhu cầu học tập" width="800" /></p>
+<p><strong>Tin nhắn</strong><br/><img src="docs/demo/screenshots/learner/01-messaging.png" alt="Học viên — trao đổi với Tutor" width="800" /></p>
+<p><strong>Tutor yêu thích</strong><br/><img src="docs/demo/screenshots/learner/02-favorites.png" alt="Học viên — danh sách Tutor yêu thích" width="800" /></p>
+<p><strong>Lời mời Program</strong><br/><img src="docs/demo/screenshots/learner/04-program-invitations.png" alt="Học viên — danh sách lời mời Program" width="800" /></p>
+<p><strong>Chi tiết lời mời đã chấp nhận</strong><br/><img src="docs/demo/screenshots/learner/11-invitation-detail.png" alt="Học viên — chi tiết lời mời Program đã chấp nhận" width="800" /></p>
+<p><strong>Lịch buổi học</strong><br/><img src="docs/demo/screenshots/learner/05-program-sessions.png" alt="Học viên — lịch buổi học, hiện chưa có buổi trong tuần đang xem" width="800" /></p>
+<p><strong>Bài tập</strong><br/><img src="docs/demo/screenshots/learner/06-program-assignments-empty.png" alt="Học viên — trang bài tập ở trạng thái chưa có dữ liệu" width="800" /></p>
+<p><strong>Bài kiểm tra</strong><br/><img src="docs/demo/screenshots/learner/07-program-quizzes-empty.png" alt="Học viên — trang bài kiểm tra ở trạng thái chưa có dữ liệu" width="800" /></p>
+<p><strong>Tiến độ</strong><br/><img src="docs/demo/screenshots/learner/08-program-progress.png" alt="Học viên — tiến độ Program hiện tại" width="800" /></p>
+<p><strong>Học phí</strong><br/><img src="docs/demo/screenshots/learner/09-program-fees.png" alt="Học viên — học phí thỏa thuận và tổng dự kiến" width="800" /></p>
+<p><strong>Thông báo Program</strong><br/><img src="docs/demo/screenshots/learner/10-program-announcements-empty.png" alt="Học viên — thông báo Program ở trạng thái chưa có dữ liệu" width="800" /></p>
 
 </details>
 
 <details>
 <summary>Tutor</summary>
 
-<p><strong>Hồ sơ và xác minh</strong><br/><img src="docs/demo/screenshots/tutor/01-profile-and-verification.png" alt="Tutor — hồ sơ cá nhân và quy trình hoàn thiện hồ sơ" width="100%" /></p>
-<p><strong>Quản lý dịch vụ</strong><br/><img src="docs/demo/screenshots/tutor/02-services-management.png" alt="Tutor — danh sách dịch vụ đang cung cấp" width="100%" /></p>
-<p><strong>Quản lý Program</strong><br/><img src="docs/demo/screenshots/tutor/03-program-list.png" alt="Tutor — danh sách Program" width="100%" /></p>
-<p><strong>Lịch khả dụng</strong><br/><img src="docs/demo/screenshots/tutor/04-availability-settings.png" alt="Tutor — thiết lập khung giờ khả dụng hàng tuần" width="100%" /></p>
-<p><strong>Báo cáo của tôi</strong><br/><img src="docs/demo/screenshots/tutor/05-my-reports.png" alt="Tutor — báo cáo đã gửi" width="100%" /></p>
-<p><strong>Cài đặt tài khoản</strong><br/><img src="docs/demo/screenshots/tutor/06-account-settings.png" alt="Tutor — cài đặt tài khoản" width="100%" /></p>
-<p><strong>Tổng quan Program và thao tác quản lý</strong><br/><img src="docs/demo/screenshots/tutor/07-program-overview.png" alt="Tutor — tổng quan Program, lịch, bài tập và bài kiểm tra" width="100%" /></p>
-<p><strong>Chấm bài tập</strong><br/><img src="docs/demo/screenshots/tutor/08-assignment-review.png" alt="Tutor — bài tập học viên đã nộp, chờ Tutor chấm" width="100%" /></p>
-<p><strong>Thông báo Program</strong><br/><img src="docs/demo/screenshots/tutor/09-program-announcements.png" alt="Tutor — soạn và xem thông báo Program" width="100%" /></p>
-<p><strong>Quản lý buổi học</strong><br/><img src="docs/demo/screenshots/tutor/10-session-schedule-management.png" alt="Tutor — xem lịch định kỳ và tạo buổi học cho Program" width="100%" /></p>
-<p><strong>Tạo bài kiểm tra</strong><br/><img src="docs/demo/screenshots/tutor/11-quiz-creation.png" alt="Tutor — tạo bài trắc nghiệm và thiết lập câu hỏi" width="100%" /></p>
-<p><strong>Tiến độ và nhận xét học viên</strong><br/><img src="docs/demo/screenshots/tutor/12-learner-progress-and-feedback.png" alt="Tutor — theo dõi tiến độ buổi học, bài tập và gửi nhận xét" width="100%" /></p>
+<p><strong>Hồ sơ và xác minh</strong><br/><img src="docs/demo/screenshots/tutor/01-profile-and-verification.png" alt="Tutor — hồ sơ cá nhân và quy trình hoàn thiện hồ sơ" width="800" /></p>
+<p><strong>Quản lý dịch vụ</strong><br/><img src="docs/demo/screenshots/tutor/02-services-management.png" alt="Tutor — danh sách dịch vụ đang cung cấp" width="800" /></p>
+<p><strong>Quản lý Program</strong><br/><img src="docs/demo/screenshots/tutor/03-program-list.png" alt="Tutor — danh sách Program" width="800" /></p>
+<p><strong>Lịch khả dụng</strong><br/><img src="docs/demo/screenshots/tutor/04-availability-settings.png" alt="Tutor — thiết lập khung giờ khả dụng hàng tuần" width="800" /></p>
+<p><strong>Báo cáo của tôi</strong><br/><img src="docs/demo/screenshots/tutor/05-my-reports.png" alt="Tutor — báo cáo đã gửi" width="800" /></p>
+<p><strong>Cài đặt tài khoản</strong><br/><img src="docs/demo/screenshots/tutor/06-account-settings.png" alt="Tutor — cài đặt tài khoản" width="800" /></p>
+<p><strong>Tổng quan Program và thao tác quản lý</strong><br/><img src="docs/demo/screenshots/tutor/07-program-overview.png" alt="Tutor — tổng quan Program, lịch, bài tập và bài kiểm tra" width="800" /></p>
+<p><strong>Chấm bài tập</strong><br/><img src="docs/demo/screenshots/tutor/08-assignment-review.png" alt="Tutor — bài tập học viên đã nộp, chờ Tutor chấm" width="800" /></p>
+<p><strong>Thông báo Program</strong><br/><img src="docs/demo/screenshots/tutor/09-program-announcements.png" alt="Tutor — soạn và xem thông báo Program" width="800" /></p>
+<p><strong>Quản lý buổi học</strong><br/><img src="docs/demo/screenshots/tutor/10-session-schedule-management.png" alt="Tutor — xem lịch định kỳ và tạo buổi học cho Program" width="800" /></p>
+<p><strong>Tạo bài kiểm tra</strong><br/><img src="docs/demo/screenshots/tutor/11-quiz-creation.png" alt="Tutor — tạo bài trắc nghiệm và thiết lập câu hỏi" width="800" /></p>
+<p><strong>Tiến độ và nhận xét học viên</strong><br/><img src="docs/demo/screenshots/tutor/12-learner-progress-and-feedback.png" alt="Tutor — theo dõi tiến độ buổi học, bài tập và gửi nhận xét" width="800" /></p>
 
 </details>
 
 <details>
 <summary>Admin</summary>
 
-<p><strong>Dashboard quản trị</strong><br/><img src="docs/demo/screenshots/admin/01-dashboard.png" alt="Admin — dashboard quản trị" width="100%" /></p>
-<p><strong>Duyệt hồ sơ Tutor</strong><br/><img src="docs/demo/screenshots/admin/02-tutor-review.png" alt="Admin — xem hồ sơ và tài liệu xác minh Tutor" width="100%" /></p>
-<p><strong>Quản lý báo cáo</strong><br/><img src="docs/demo/screenshots/admin/03-report-management.png" alt="Admin — danh sách và quản lý báo cáo" width="100%" /></p>
-<p><strong>Cổng giám sát</strong><br/><img src="docs/demo/screenshots/admin/04-monitoring-links.png" alt="Admin — liên kết Telescope, Pulse và giám sát hạ tầng" width="100%" /></p>
-<p><strong>Laravel Telescope</strong><br/><img src="docs/demo/screenshots/admin/05-telescope.png" alt="Admin — request và trạng thái phản hồi trong Telescope" width="100%" /></p>
-<p><strong>Laravel Pulse</strong><br/><img src="docs/demo/screenshots/admin/06-pulse.png" alt="Admin — bảng theo dõi hiệu năng Laravel Pulse" width="100%" /></p>
+<p><strong>Dashboard quản trị</strong><br/><img src="docs/demo/screenshots/admin/01-dashboard.png" alt="Admin — dashboard quản trị" width="800" /></p>
+<p><strong>Duyệt hồ sơ Tutor</strong><br/><img src="docs/demo/screenshots/admin/02-tutor-review.png" alt="Admin — xem hồ sơ và tài liệu xác minh Tutor" width="800" /></p>
+<p><strong>Quản lý báo cáo</strong><br/><img src="docs/demo/screenshots/admin/03-report-management.png" alt="Admin — danh sách và quản lý báo cáo" width="800" /></p>
+<p><strong>Cổng giám sát</strong><br/><img src="docs/demo/screenshots/admin/04-monitoring-links.png" alt="Admin — liên kết Telescope, Pulse và giám sát hạ tầng" width="800" /></p>
+<p><strong>Laravel Telescope</strong><br/><img src="docs/demo/screenshots/admin/05-telescope.png" alt="Admin — request và trạng thái phản hồi trong Telescope" width="800" /></p>
+<p><strong>Laravel Pulse</strong><br/><img src="docs/demo/screenshots/admin/06-pulse.png" alt="Admin — bảng theo dõi hiệu năng Laravel Pulse" width="800" /></p>
 
 </details>
+
+#### Database Diagram
+
+Mở [sơ đồ cơ sở dữ liệu TutorLink trên diagrams.net](https://app.diagrams.net/#G1SBHxrpU7pQcvDdb76PwFRlc6FD9ABM-q#%7B%22pageId%22%3A%22overview%22%7D). Hai ảnh bên dưới cũng được lưu trong project để xem nhanh ngay trên GitHub.
+
+**Tổng quan sơ đồ database**
+
+<img src="docs/demo/database/01-er-diagram-overview.png" alt="Sơ đồ database TutorLink — tài khoản, hồ sơ, danh mục, dịch vụ, hội thoại và Program" width="800" />
+
+**Chi tiết các bảng còn lại**
+
+<img src="docs/demo/database/02-er-diagram-details.png" alt="Sơ đồ database TutorLink — nhiệm vụ, bài nộp, tiến độ, học phí, đánh giá, thông báo và vận hành" width="800" />
 
 ## 3. Technology Stack and Architecture
 
