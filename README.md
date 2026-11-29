@@ -26,6 +26,7 @@ TutorLink uses Laravel for its API and business logic, Next.js for its web appli
 
 1. [Project Overview](#1-project-overview)
 2. [Core Features](#2-core-features)
+   - [Demo Screenshots](#demo-screenshots)
 3. [Technology Stack and Architecture](#3-technology-stack-and-architecture)
 4. [Local Setup](#4-local-setup)
 5. [Testing and API Documentation](#5-testing-and-api-documentation)
@@ -65,6 +66,66 @@ Availability shown on a profile is for reference. Programs are activated through
 - Monitor the outbox, background jobs, and configured operational tools.
 
 See the [frontend README](frontend/README.md) for API integration, static content, and test fixtures. A registered route alone does not mean that every workflow has been accepted or fully verified.
+
+### Demo Screenshots
+
+The screenshots below show local TutorLink pages for the learner, tutor, and administrator workflows. They are UI captures; they do not by themselves verify that every workflow or integration is active. Screenshots were captured from the local development environment on November 29, 2026.
+
+<details>
+<summary>Registration and account access</summary>
+
+<p><strong>Sign in</strong><br/><img src="docs/demo/screenshots/01-login.png" alt="TutorLink sign-in page" width="100%" /></p>
+<p><strong>Create an account</strong><br/><img src="docs/demo/screenshots/20-registration.png" alt="TutorLink registration page" width="100%" /></p>
+
+</details>
+
+<details>
+<summary>Tutor workspace</summary>
+
+<p><strong>Tutor profile</strong><br/><img src="docs/demo/screenshots/02-tutor-profile.png" alt="Tutor profile and verification workflow" width="100%" /></p>
+<p><strong>Service listings</strong><br/><img src="docs/demo/screenshots/03-tutor-services.png" alt="Tutor service listings" width="100%" /></p>
+<p><strong>Learning programs</strong><br/><img src="docs/demo/screenshots/04-tutor-programs.png" alt="Tutor learning programs" width="100%" /></p>
+<p><strong>Weekly availability</strong><br/><img src="docs/demo/screenshots/05-tutor-availability.png" alt="Tutor weekly availability settings" width="100%" /></p>
+<p><strong>My reports</strong><br/><img src="docs/demo/screenshots/06-tutor-reports.png" alt="Tutor report history" width="100%" /></p>
+<p><strong>Account settings</strong><br/><img src="docs/demo/screenshots/11-account-settings.png" alt="Tutor account settings" width="100%" /></p>
+
+</details>
+
+<details>
+<summary>Discovery and learner workspace</summary>
+
+<p><strong>Support center</strong><br/><img src="docs/demo/screenshots/07-support-center.png" alt="TutorLink support center" width="100%" /></p>
+<p><strong>Marketplace</strong><br/><img src="docs/demo/screenshots/08-marketplace.png" alt="TutorLink marketplace and filters" width="100%" /></p>
+<p><strong>Messaging</strong><br/><img src="docs/demo/screenshots/09-messages.png" alt="TutorLink conversations" width="100%" /></p>
+<p><strong>Notifications</strong><br/><img src="docs/demo/screenshots/10-notifications.png" alt="TutorLink notifications" width="100%" /></p>
+<p><strong>Marketplace results</strong><br/><img src="docs/demo/screenshots/16-marketplace-results.png" alt="Marketplace search results" width="100%" /></p>
+<p><strong>Favorites</strong><br/><img src="docs/demo/screenshots/17-favorites.png" alt="Saved tutors and services" width="100%" /></p>
+<p><strong>Learner profile</strong><br/><img src="docs/demo/screenshots/18-learner-profile.png" alt="Learner profile and learning preferences" width="100%" /></p>
+<p><strong>Program invitations</strong><br/><img src="docs/demo/screenshots/19-program-invitations.png" alt="Learner program invitations" width="100%" /></p>
+
+</details>
+
+<details>
+<summary>Program workspace</summary>
+
+<p><strong>Program overview</strong><br/><img src="docs/demo/screenshots/12-program-overview.png" alt="Program summary and progress" width="100%" /></p>
+<p><strong>Assignments</strong><br/><img src="docs/demo/screenshots/13-program-tasks.png" alt="Program assignments" width="100%" /></p>
+<p><strong>Class announcements</strong><br/><img src="docs/demo/screenshots/14-program-announcements.png" alt="Program announcements" width="100%" /></p>
+<p><strong>Program fees</strong><br/><img src="docs/demo/screenshots/15-program-fees.png" alt="Agreed fee and monthly fee records" width="100%" /></p>
+
+</details>
+
+<details>
+<summary>Administration and monitoring</summary>
+
+<p><strong>Administrator dashboard</strong><br/><img src="docs/demo/screenshots/21-admin-dashboard.png" alt="Administrator dashboard" width="100%" /></p>
+<p><strong>Tutor profile review</strong><br/><img src="docs/demo/screenshots/22-admin-tutor-review.png" alt="Admin tutor profile review" width="100%" /></p>
+<p><strong>Report management</strong><br/><img src="docs/demo/screenshots/23-admin-reports.png" alt="Admin report management" width="100%" /></p>
+<p><strong>Monitoring links</strong><br/><img src="docs/demo/screenshots/24-admin-monitoring.png" alt="Admin monitoring dashboard links" width="100%" /></p>
+<p><strong>Laravel Telescope</strong><br/><img src="docs/demo/screenshots/25-telescope.png" alt="Telescope request monitoring" width="100%" /></p>
+<p><strong>Laravel Pulse</strong><br/><img src="docs/demo/screenshots/26-pulse.png" alt="Laravel Pulse application monitoring dashboard" width="100%" /></p>
+
+</details>
 
 ## 3. Technology Stack and Architecture
 
